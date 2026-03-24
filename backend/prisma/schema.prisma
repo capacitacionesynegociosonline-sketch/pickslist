@@ -1,0 +1,78 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  ADMIN
+  USER
+}
+
+enum PredictionResult {
+  PENDING
+  WON
+  LOST
+  VOID
+}
+
+model User {
+  id        Int       @id @default(autoincrement())
+  email     String    @unique
+  password  String
+  role      UserRole  @default(USER)
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  userBets  UserBet[]
+}
+
+model Jornada {
+  id          Int          @id @default(autoincrement())
+  date        DateTime     @unique
+  isAvailable Boolean      @default(false)
+  predictions Prediction[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
+
+model Prediction {
+  id        Int              @id @default(autoincrement())
+  sportType String
+  match     String
+  betType   String
+  odds      Decimal          @db.Decimal(10, 2)
+  stake     Decimal          @default(1) @db.Decimal(5, 2)
+  matchTime String?
+  league    String?
+  analysis  String?
+  betLink   String
+  result    PredictionResult @default(PENDING)
+  jornadaId Int
+  jornada   Jornada          @relation(fields: [jornadaId], references: [id], onDelete: Cascade)
+  userBets  UserBet[]
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+}
+
+model UserBet {
+  id           Int        @id @default(autoincrement())
+  userId       Int
+  predictionId Int
+  followed     Boolean    @default(true)
+  amount       Decimal    @db.Decimal(10, 2)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prediction   Prediction @relation(fields: [predictionId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, predictionId])
+}

@@ -1,0 +1,151 @@
+.main {
+  width: min(860px, 100%);
+  padding: 60px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 64px;
+  animation: reveal 550ms ease;
+}
+
+/* ─── Hero ─── */
+.hero {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  border-radius: 18px;
+  border: 1px solid rgba(255, 240, 200, 0.22);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.4),
+    0 0 0 3px rgba(183, 138, 46, 0.12);
+}
+
+.kicker {
+  color: var(--gold-300);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.title {
+  color: var(--gold-100);
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  letter-spacing: -0.02em;
+  max-width: 20ch;
+  line-height: 1.15;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  max-width: 46ch;
+  line-height: 1.6;
+}
+
+/* ─── CTAs ─── */
+.ctas {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.primaryCta {
+  padding: 13px 28px;
+  border-radius: 999px;
+  background: linear-gradient(100deg, var(--gold-300), var(--gold-500));
+  color: #1a1204;
+  font-weight: 700;
+  font-size: 0.95rem;
+  box-shadow: 0 8px 20px rgba(183, 138, 46, 0.35);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.primaryCta:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(183, 138, 46, 0.5);
+}
+
+.secondaryCta {
+  padding: 13px 28px;
+  border-radius: 999px;
+  border: 1px solid var(--border-gold);
+  color: var(--gold-300);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background 180ms ease;
+}
+
+.secondaryCta:hover {
+  background: rgba(232, 195, 107, 0.08);
+}
+
+/* ─── Features ─── */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  width: 100%;
+}
+
+.featureCard {
+  padding: 24px 20px;
+  border-radius: 16px;
+  background: var(--surface-card);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: reveal 700ms ease;
+}
+
+.featureCard:nth-child(2) {
+  animation-delay: 100ms;
+}
+.featureCard:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.featureIcon {
+  font-size: 1.6rem;
+}
+
+.featureCard h3 {
+  color: var(--gold-100);
+  font-size: 1.05rem;
+}
+
+.featureCard p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 680px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .main {
+    padding: 18px;
+    border-radius: 18px;
+  }
+
+  .authGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .brandRow {
+    align-items: flex-start;
+  }
+}

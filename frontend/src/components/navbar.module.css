@@ -1,0 +1,224 @@
+.nav {
+  width: 100%;
+  background: rgba(7, 7, 7, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+}
+
+/* ─── Brand ─── */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 150ms ease;
+}
+
+.brand:hover {
+  opacity: 0.85;
+}
+
+.logo {
+  border-radius: 9px;
+  border: 1px solid rgba(255, 240, 200, 0.18);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.brandName {
+  color: var(--gold-300);
+  font-family: var(--font-title), sans-serif;
+  font-weight: 700;
+  font-size: 1.04rem;
+  letter-spacing: 0.04em;
+}
+
+/* ─── Actions ─── */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ─── Nav links ─── */
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.86rem;
+  transition:
+    color 150ms ease,
+    background 150ms ease;
+}
+
+.navLink:hover {
+  color: var(--gold-300);
+  background: rgba(232, 195, 107, 0.06);
+}
+
+.navLink svg {
+  opacity: 0.7;
+}
+
+.navLinkActive {
+  color: var(--gold-300);
+  background: rgba(232, 195, 107, 0.1);
+}
+
+.navLinkActive svg {
+  opacity: 1;
+}
+
+/* ─── Divider ─── */
+.divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border-subtle);
+  margin: 0 6px;
+}
+
+/* ─── User pill ─── */
+.userPill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.userEmail {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roleBadge {
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: rgba(232, 195, 107, 0.15);
+  color: var(--gold-400);
+}
+
+/* ─── CTA ─── */
+.ctaLink {
+  padding: 8px 18px;
+  border-radius: 8px;
+  background: linear-gradient(100deg, var(--gold-300), var(--gold-500));
+  color: #1a1204;
+  font-weight: 700;
+  font-size: 0.86rem;
+  transition:
+    transform 160ms ease,
+    filter 160ms ease;
+}
+
+.ctaLink:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+}
+
+/* ─── Contact buttons ─── */
+.contactBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    background 180ms ease;
+}
+
+.contactWa:hover {
+  border-color: rgba(37, 211, 102, 0.4);
+  color: #25d366;
+  background: rgba(37, 211, 102, 0.06);
+}
+
+.contactTg:hover {
+  border-color: rgba(0, 136, 204, 0.4);
+  color: #0088cc;
+  background: rgba(0, 136, 204, 0.06);
+}
+
+/* ─── Logout ─── */
+.logoutBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--black-600);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    color 180ms ease,
+    background 180ms ease;
+}
+
+.logoutBtn:hover {
+  border-color: rgba(255, 100, 100, 0.4);
+  color: var(--error);
+  background: rgba(255, 100, 100, 0.06);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 700px) {
+  .inner {
+    padding: 10px 16px;
+  }
+
+  .brandName {
+    display: none;
+  }
+
+  .userPill {
+    display: none;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  .actions {
+    gap: 4px;
+  }
+
+  .navLink {
+    padding: 7px 10px;
+    font-size: 0.82rem;
+  }
+}
